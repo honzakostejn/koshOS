@@ -1,6 +1,6 @@
 { ...
 }: {
   imports = [
-    ./voxtype
+    ./hex
   ];
 }
