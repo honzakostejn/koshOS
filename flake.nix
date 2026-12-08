@@ -85,6 +85,15 @@
       repo = "opencode";
     };
 
+    hex = {
+      inputs.nixpkgs.follows = "nixpkgs";
+
+      type = "github";
+      owner = "anomalyco";
+      repo = "hex";
+      ref = "refs/heads/dev";
+    };
+
     noctalia = {
       inputs = {
         nixpkgs.follows = "nixpkgs";
