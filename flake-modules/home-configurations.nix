@@ -1,7 +1,6 @@
 { inputs, self, ... }: {
   imports = [
     inputs.home-manager.flakeModules.home-manager
-    # inputs.whisp-away.nixosModules.home-manager
   ];
 
   flake.homeModules = {

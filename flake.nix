@@ -114,12 +114,6 @@
       repo = "noctalia-greeter";
     };
 
-    whisp-away = {
-      type = "github";
-      owner = "madjinn";
-      repo = "whisp-away";
-    };
-
     yazi = {
       inputs = {
         nixpkgs.follows = "nixpkgs";

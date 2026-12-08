@@ -64,22 +64,6 @@
         "type": "github"
       }
     },
-    "crane_2": {
-      "locked": {
-        "lastModified": 1779041105,
-        "narHash": "sha256-nnGD2f8OlAZT2i5OfwikJsw+ifWfiA4d6A8BWlgOXV0=",
-        "owner": "ipetkov",
-        "repo": "crane",
-        "rev": "10e6e3cb966f7cfcc789fe5eee7a85f3188ce08b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "ipetkov",
-        "ref": "v0.23.4",
-        "repo": "crane",
-        "type": "github"
-      }
-    },
     "disko": {
       "inputs": {
         "nixpkgs": [
@@ -962,22 +946,6 @@
         "type": "github"
       }
     },
-    "nixpkgs_5": {
-      "locked": {
-        "lastModified": 1759036355,
-        "narHash": "sha256-0m27AKv6ka+q270dw48KflE0LwQYrO7Fm4/2//KCVWg=",
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "e9f00bd893984bc8ce46c895c3bf7cac95331127",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nixos",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
     "nixvim": {
       "inputs": {
         "flake-parts": "flake-parts_2",
@@ -1162,7 +1130,6 @@
         "noctalia-greeter": "noctalia-greeter",
         "opencode": "opencode",
         "split-monitor-workspaces": "split-monitor-workspaces",
-        "whisp-away": "whisp-away",
         "yazi": "yazi"
       }
     },
@@ -1327,25 +1294,6 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
-        "type": "github"
-      }
-    },
-    "whisp-away": {
-      "inputs": {
-        "crane": "crane_2",
-        "nixpkgs": "nixpkgs_5"
-      },
-      "locked": {
-        "lastModified": 1794175903,
-        "narHash": "sha256-aPZheUDSHGJf+GfJxic7YDPVVP3nd8/9fYhN71OtOnQ=",
-        "owner": "madjinn",
-        "repo": "whisp-away",
-        "rev": "d3906b64770af17104543e38fb2a2aea1575eafb",
-        "type": "github"
-      },
-      "original": {
-        "owner": "madjinn",
-        "repo": "whisp-away",
         "type": "github"
       }
     },
