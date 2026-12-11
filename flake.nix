@@ -124,6 +124,17 @@
       repo = "yazi";
     };
 
+    # AppImage of the Keebart keyboard configurator; not in nixpkgs
+    keebart-studio = {
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+      };
+
+      type = "github";
+      owner = "Keebart";
+      repo = "keebart-studio-releases";
+    };
+
     ### misc ###
     flake-parts = {
       url = "github:hercules-ci/flake-parts";

@@ -52,6 +52,7 @@
   hardware.graphics = {
     enable = true;
   };
+
   # required for AX210 wireless card
   hardware.enableRedistributableFirmware = true;
   hardware.bluetooth = {
@@ -78,7 +79,12 @@
   };
   hardware.xpadneo.enable = true; # Enable the xpadneo driver for Xbox One wireless controllers
 
-  services.udev.packages = with pkgs; [ oversteer ];
+  services.udev.packages = with pkgs; [
+    oversteer
+    # Keebart Studio ships hidraw and key-tester uaccess rules; the package
+    # itself lives in the gui home modules (home/gui/programs/keebart-studio)
+    inputs.keebart-studio.packages.${pkgs.stdenv.hostPlatform.system}.keebart-studio
+  ];
 
   services.envfs.enable = true; # https://github.com/github/copilot-cli/issues/3392#issuecomment-4487327291
 

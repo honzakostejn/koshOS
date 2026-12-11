@@ -679,6 +679,26 @@
         "type": "github"
       }
     },
+    "keebart-studio": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796818462,
+        "narHash": "sha256-McYC39Pqf7G0XWCUtZFda7DWgFHeKrO4MqOFbuY1NlE=",
+        "owner": "Keebart",
+        "repo": "keebart-studio-releases",
+        "rev": "99b736a9e8edfde04cf800c31d46378901dd6623",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Keebart",
+        "repo": "keebart-studio-releases",
+        "type": "github"
+      }
+    },
     "lanzaboote": {
       "inputs": {
         "crane": "crane",
@@ -1119,6 +1139,7 @@
         "home-manager": "home-manager_3",
         "home-manager-stable": "home-manager-stable",
         "hyprland": "hyprland",
+        "keebart-studio": "keebart-studio",
         "lanzaboote": "lanzaboote",
         "nix-colors": "nix-colors",
         "nix-on-droid": "nix-on-droid",
