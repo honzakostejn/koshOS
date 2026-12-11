@@ -37,9 +37,32 @@ in
       ];
 
       userSettings = {
+        "diffEditor.renderSideBySide" = true;
+        "diffEditor.ignoreTrimWhitespace" = false;
+
+        "github.copilot.nextEditSuggestions.enabled" = true;
+        "github.copilot.enable" = {
+          "*" = true;
+          "plaintext" = true;
+          "markdown" = true;
+          "scminput" = false;
+        };
+
+        "security.workspace.trust.untrustedFiles" = "open";
+
         # the czech dictionary ships in its own extension; both languages
         # are checked at once
         "cSpell.language" = "en,cs";
+
+        "chat.viewSessions.orientation" = "stacked";
+        "workbench.editor.empty.hint" = "hidden";
+        "editor.largeFileOptimizations" = false;
+
+        "[markdown]" = {
+          "diffEditor.ignoreTrimWhitespace" = false;
+        };
+
+        "claudeCode.preferredLocation" = "panel";
       };
     };
   };
