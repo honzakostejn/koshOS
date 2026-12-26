@@ -37,6 +37,9 @@
             ShowInputMethodInformation = false;
             showInputMethodInformationWhenFocusIn = false;
             showFirstInputMethodInformation = false;
+
+            # hide the tray icon; dead-key composition does not need it
+            "DisabledAddons/0" = "notificationitem";
           };
 
           # defaults clash with Super+Space, Ctrl+Space and Piantor's one-shot Shift
