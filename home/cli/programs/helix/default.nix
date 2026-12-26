@@ -32,13 +32,13 @@
             j = "move_char_left";
             k = "move_visual_line_down";
             l = "move_visual_line_up";
-            ";" = "move_char_right";
+            "'" = "move_char_right";
             g = {
               # replace vim keys with home row keys
               j = "goto_line_start";
               k = "move_line_down";
               l = "move_line_up";
-              ";" = "goto_line_end";
+              "'" = "goto_line_end";
             };
 
             # replace the original ';' binding due to vim keys replacement
@@ -67,7 +67,7 @@
             j = "extend_char_left";
             k = "extend_visual_line_down";
             l = "extend_visual_line_up";
-            ";" = "extend_char_right";
+            "'" = "extend_char_right";
 
             # replace the original ';' binding
             h = "collapse_selection";

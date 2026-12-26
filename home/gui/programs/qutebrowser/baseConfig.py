@@ -32,12 +32,12 @@ def load(config, c):
     'j': 'move-to-prev-char',
     'k': 'move-to-next-line',
     'l': 'move-to-prev-line',
-    ';': 'move-to-next-char',
+    "'": 'move-to-next-char',
 
     'J': 'scroll left',
     'K': 'scroll down',
     'L': 'scroll up',
-    ':': 'scroll right',
+    '"': 'scroll right',
   }
 
   c.bindings.commands['normal'] = {
@@ -45,12 +45,12 @@ def load(config, c):
     'j': 'scroll left',
     'k': 'scroll down',
     'l': 'scroll up',
-    ';': 'scroll right',
+    "'": 'scroll right',
 
     'J': 'back',
     'K': 'tab-next',
     'L': 'tab-prev',
-    ':': 'forward',
+    '"': 'forward',
     
     # ':' was used to enter command mode,
     # command mode is now entered with 'h'

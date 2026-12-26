@@ -114,12 +114,6 @@
       repo = "noctalia-greeter";
     };
 
-    whisp-away = {
-      type = "github";
-      owner = "madjinn";
-      repo = "whisp-away";
-    };
-
     yazi = {
       inputs = {
         nixpkgs.follows = "nixpkgs";
@@ -128,6 +122,17 @@
       type = "github";
       owner = "sxyazi";
       repo = "yazi";
+    };
+
+    # AppImage of the Keebart keyboard configurator; not in nixpkgs
+    keebart-studio = {
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+      };
+
+      type = "github";
+      owner = "Keebart";
+      repo = "keebart-studio-releases";
     };
 
     ### misc ###

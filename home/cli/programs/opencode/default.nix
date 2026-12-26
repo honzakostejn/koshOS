@@ -4,17 +4,7 @@
 }:
 let
   system = pkgs.stdenv.hostPlatform.system;
-  # upstream's nix/hashes.json is stale for this rev and does not match its node_modules output
-  nodeModulesHash = {
-    x86_64-linux = "sha256-sdMjb/l8SIthDbBJO3VzpyoOL9auoFGjVb6HdlxkQGg=";
-  }.${system} or null;
   opencodePackage = inputs.opencode.packages.${system}.default;
-  opencodeWithHash = opencodePackage.override {
-    node_modules = pkgs.callPackage (inputs.opencode + "/nix/node_modules.nix") {
-      rev = inputs.opencode.shortRev;
-      hash = nodeModulesHash;
-    };
-  };
 in
 {
   home.packages = with pkgs; [
@@ -25,7 +15,7 @@ in
 
   programs.opencode = {
     enable = true;
-    package = if nodeModulesHash == null then opencodePackage else opencodeWithHash;
+    package = opencodePackage;
     cli = {
       attention = {
         notifications = false;

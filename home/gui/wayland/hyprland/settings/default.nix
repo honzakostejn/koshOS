@@ -27,9 +27,8 @@ in
   wayland.windowManager.hyprland.settings = {
     config = {
       input = {
-        kb_layout = "us,cz";
-        kb_variant = ",qwerty";
-        kb_options = "grp:alt_shift_toggle";
+        kb_layout = "us";
+        kb_variant = "altgr-intl";
 
         follow_mouse = 2;
         accel_profile = "adaptive";
@@ -58,6 +57,8 @@ in
         (mkLuaInline ''
           function()
             hl.exec_cmd(${toLua "${pkgs.lib.getExe interprocess-communication}"})
+            -- dead-key composition, see i18n.inputMethod in the host's localization.nix
+            hl.exec_cmd(${toLua "fcitx5 -d"})
           end
         '')
       ];

@@ -1,5 +1,10 @@
-{ config, ... }: {
+{ config, self, ... }: {
   flake.packages.x86_64-linux = {
+    doubletake =
+      self.inputs.nixpkgs.legacyPackages.x86_64-linux.callPackage
+        ../home/gui/packages/doubletake
+        { };
+
     # aarch64 image cross-compiled from x86_64
     image-handkerchief = config.flake.nixosConfigurations.handkerchief.config.system.build.sdImage;
     image-jellyfin-nixos-on-azure =

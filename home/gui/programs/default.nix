@@ -1,6 +1,7 @@
 { ... }: {
   imports = [
     ./ghostty
+    ./doubletake
     ./jellyfin-mpv-shim
     ./noctalia
     ./qutebrowser
