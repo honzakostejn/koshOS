@@ -29,9 +29,6 @@ in
         esbenp.prettier-vscode
         jnoortheen.nix-ide
         streetsidesoftware.code-spell-checker
-
-        github.copilot
-        github.copilot-chat
       ] ++ [
         codeSpellCheckerCzech
       ];
