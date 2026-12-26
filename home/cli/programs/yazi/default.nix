@@ -29,7 +29,7 @@
             description = "Move cursor up";
           }
           {
-            on = [ ";" ];
+            on = [ "'" ];
             run = "enter";
             description = "Enter the child directory";
           }
@@ -41,7 +41,7 @@
             description = "Go back to the previous directory";
           }
           {
-            on = [ ":" ];
+            on = [ "\"" ];
             run = "forward";
             description = "Go forward to the next directory";
           }

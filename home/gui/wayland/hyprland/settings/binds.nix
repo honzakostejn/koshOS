@@ -29,7 +29,7 @@ let
   left  = "J";
   down  = "K";
   up    = "L";
-  right = "SEMICOLON";
+  right = "APOSTROPHE";
 
   # noctalia's own session action, which raises its lockscreen directly instead
   # of relying on it picking up logind's Lock signal

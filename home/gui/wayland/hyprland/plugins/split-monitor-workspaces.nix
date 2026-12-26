@@ -8,7 +8,7 @@ let
 
   mod   = "SUPER";
   left  = "J";
-  right = "SEMICOLON";
+  right = "APOSTROPHE";
 
   mkLuaInline = lib.generators.mkLuaInline;
   bind = keys: dsp: { _args = [ keys dsp ]; };
