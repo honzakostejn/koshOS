@@ -18,17 +18,20 @@ in
 
   # xdg.dataFile."icons/${cursor}".source = "${cursorPackage}/share/icons/${cursor}";
 
-    wayland.windowManager.hyprland = {
+  # Systemd user services start without greetd's session environment.
+  systemd.user.sessionVariables.XDG_SESSION_TYPE = "wayland";
+
+  wayland.windowManager.hyprland = {
+    enable = true;
+    configType = "lua";
+    xwayland.enable = true;
+    package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
+    portalPackage = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
+    systemd = {
       enable = true;
-      configType = "lua";
-      xwayland.enable = true;
-      package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
-      portalPackage = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
-      systemd = {
-        enable = true;
-        variables = [ "--all" ];
-      };
+      variables = [ "--all" ];
     };
+  };
 
     # changing file chooser to yazi
     # xdg.portal = {
