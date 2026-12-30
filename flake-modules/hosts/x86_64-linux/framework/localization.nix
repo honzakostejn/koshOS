@@ -21,7 +21,7 @@
   # configure console keymap
   console.keyMap = "us";
 
-  # dead keys for every toolkit; GTK 4.20+ no longer composes them itself (ghostty#8899)
+  # dead keys for all toolkits (ghostty#8899)
   i18n.inputMethod = {
     enable = true;
     type = "fcitx5";
@@ -32,17 +32,17 @@
       settings = {
         globalOptions = {
           Behavior = {
-            # the keyboard layout is the only input method, so keep it on
+            # layout is the only input method
             ActiveByDefault = true;
             ShowInputMethodInformation = false;
             showInputMethodInformationWhenFocusIn = false;
             showFirstInputMethodInformation = false;
 
-            # hide the tray icon; dead-key composition does not need it
+            # no tray icon needed
             "DisabledAddons/0" = "notificationitem";
           };
 
-          # defaults clash with Super+Space, Ctrl+Space and Piantor's one-shot Shift
+          # avoid Super+Space / Ctrl+Space conflicts
           Hotkey = {
             TriggerKeys = "";
             AltTriggerKeys = "";
@@ -51,7 +51,7 @@
           };
         };
 
-        # reuse Hyprland's keymap instead of repeating the layout
+        # reuse Hyprland's layout
         inputMethod = {
           "Groups/0" = {
             Name = "Default";

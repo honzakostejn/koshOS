@@ -17,6 +17,11 @@
         font-family = "JetBrains Mono";
 
         bell-features = "system";
+
+        # Hex pastes with Ctrl+V
+        keybind = [
+          "ctrl+v=paste_from_clipboard"
+        ];
       };
     };
 }
