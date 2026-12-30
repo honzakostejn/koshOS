@@ -11,9 +11,6 @@
         # https://discourse.nixos.org/t/how-to-install-xdg-desktop-portal-termfilechooser/62819/45
         # QT_QPA_PLATFORMTHEME = "xdgdesktopportal";
 
-        # GTK 4.20+ does not compose dead keys itself (ghostty#8899)
-        GTK_IM_MODULE = "simple";
-
         # https://learn.microsoft.com/en-us/dotnet/core/runtime-config/globalization
         DOTNET_SYSTEM_GLOBALIZATION_INVARIANT = "1";
 

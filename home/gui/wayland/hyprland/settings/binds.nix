@@ -24,6 +24,17 @@ let
     ];
     text = builtins.readFile ../scripts/take-screenshot.sh;
   };
+  hex-dictation = pkgs.writeShellApplication {
+    name = "hex-dictation";
+    runtimeInputs = [
+      config.programs.hex.package
+      pkgs.coreutils
+      pkgs.jq
+      pkgs.systemd
+      pkgs.util-linux
+    ];
+    text = builtins.readFile ../scripts/hex-dictation-with-fcitx5.sh;
+  };
 
   mod   = "SUPER";
   left  = "J";
@@ -38,7 +49,7 @@ let
   bitwarden  = "${config.programs.noctalia.package}/bin/noctalia msg panel-toggle launcher /bw ";
   screenshot = "${take-screenshot}/bin/take-screenshot";
   electron   = "${send-shortcut-to-electron}/bin/send-shortcut-to-electron";
-  hex        = "${config.programs.hex.package}/bin/hex";
+  hex        = "${hex-dictation}/bin/hex-dictation";
 
   exec = cmd: mkLuaInline "hl.dsp.exec_cmd(${toLua cmd})";
   bind = keys: dsp: { _args = [ keys dsp ]; };
@@ -73,10 +84,8 @@ in
         (bind "${mod} + C"           (exec "code ~/repos/koshos"))
         (bind "${mod} + Y"           (exec "ghostty -e yazi"))
 
-        # hex push-to-talk: press starts recording, release stops it and pastes
-        # the transcript at the cursor (see services/hex). H, not S: kanata
-        # turns a held S into Alt, which breaks the chord
-        (bind "${mod} + H"           (exec "${hex} dictation start"))
+        # Hex push-to-talk; H, not S (kanata maps held S to Alt)
+        (bind "${mod} + H"           (exec "${hex} start"))
 
         (bind "${mod} + R"           (mkLuaInline "hl.dsp.submap(\"screenshot\")"))
 
@@ -88,9 +97,9 @@ in
         (bind "${mod} + minus"       (exec "hyprctl keyword cursor:zoom_factor 1"))
       ]
 
-      # hex push-to-talk: releasing the key finishes the dictation
-      ++ flagged { release = true; } [
-        (bind "${mod} + H"           (exec "${hex} dictation stop"))
+      # transparent: keep release firing when Super is released before H
+      ++ flagged { release = true; transparent = true; } [
+        (bind "${mod} + H"           (exec "${hex} stop"))
       ]
 
       # bindm
